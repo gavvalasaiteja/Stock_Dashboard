@@ -1,0 +1,27 @@
+body {
+  background: #0b0f14;
+  color: #00ff88;
+  font-family: monospace;
+  padding: 20px;
+}
+
+h1 {
+  color: #00ffaa;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  border: 1px solid #00ff88;
+  padding: 8px;
+  text-align: center;
+}
+
+#status {
+  margin-top: 10px;
+  font-weight: bold;
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Replay + Attention</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h3>Replay with Attention Heatmap</h3>
+
+<input type="range" id="slider" min="50" max="200" value="200" />
+<canvas id="chart" width="900" height="400"></canvas>
+
+<script>
+const ctx = document.getElementById("chart").getContext("2d");
+let replayData = [];
+
+fetch("/replay/BTC/USDT")
+.then(r => r.json())
+.then(d => {
+  replayData = d;
+  draw(d.length - 1);
+});
+
+document.getElementById("slider").oninput = e => {
+  draw(parseInt(e.target.value));
+};
+
+function draw(i){
+  const slice = replayData.slice(0, i);
+  const prices = slice.map(x => x.price);
+  const attn = slice.map(x => x.attention_rollout?.slice(-1)[0] || 0);
+
+  new Chart(ctx, {
+    type: "line",
+    data: {
+      labels: prices.map((_, i) => i),
+      datasets: [{
+        label: "Price",
+        data: prices,
+        borderColor: "cyan",
+        borderWidth: 2
+      }]
+    },
+    options: {
+      plugins: {
+        legend: { display: false }
+      }
+    }
+  });
+
+  ctx.globalAlpha = 0.3;
+  attn.forEach((w, j) => {
+    ctx.fillStyle = "red";
+    ctx.fillRect(j * 4, 0, 3, 400 * w);
+  });
+  ctx.globalAlpha = 1;
+}
+</script>
+
+</body>
+</html>
+

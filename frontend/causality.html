@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+<h3>Market Causality Graph</h3>
+<svg width="600" height="400"></svg>
+
+<script>
+fetch("/causality_graph")
+.then(r => r.json())
+.then(data => {
+  const svg = d3.select("svg");
+  const sim = d3.forceSimulation(data.nodes.map(d=>({id:d})))
+    .force("link", d3.forceLink(data.edges).id(d=>d.id).strength(d=>d.weight))
+    .force("charge", d3.forceManyBody())
+    .force("center", d3.forceCenter(300,200));
+
+  const link = svg.selectAll("line")
+    .data(data.edges).enter().append("line")
+    .attr("stroke","gray");
+
+  const node = svg.selectAll("circle")
+    .data(sim.nodes()).enter().append("circle")
+    .attr("r",10).attr("fill","orange")
+    .call(d3.drag());
+
+  sim.on("tick", () => {
+    link.attr("x1",d=>d.source.x)
+        .attr("y1",d=>d.source.y)
+        .attr("x2",d=>d.target.x)
+        .attr("y2",d=>d.target.y);
+    node.attr("cx",d=>d.x).attr("cy",d=>d.y);
+  });
+});
+</script>
+</body>
+</html>

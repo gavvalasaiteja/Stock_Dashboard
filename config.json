@@ -1,0 +1,12 @@
+{
+  "system_mode": "prediction-first",
+  "execution_mode": "shadow",
+  "learning": "continuous",
+  "timeframe": "5m",
+  "symbols": [
+    { "symbol": "BTC/USDT", "type": "crypto" },
+    { "symbol": "EURUSD=X", "type": "forex" },
+    { "symbol": "^NSEI", "type": "stock" }
+
+  ]
+}

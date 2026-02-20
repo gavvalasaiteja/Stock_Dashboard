@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Policy Evolution</h3>
+<canvas id="p"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+fetch("/policy_timeline")
+.then(r=>r.json())
+.then(d=>{
+  new Chart(document.getElementById("p"),{
+    type:"line",
+    data:{
+      labels:d.time,
+      datasets:[{
+        label:"Aggression",
+        data:d.aggression,
+        borderColor:"blue"
+      }]
+    }
+  });
+});
+</script>
+</body>
+</html>
